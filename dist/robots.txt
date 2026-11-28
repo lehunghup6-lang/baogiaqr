@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://baogiaqr.pages.dev/sitemap.xml

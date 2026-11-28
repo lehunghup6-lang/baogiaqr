@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" data-default-lang="vi" data-default-type="quote">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BaoGiaQR — Tạo Báo Giá, Hóa Đơn & Đề Nghị Thanh Toán Có VietQR Miễn Phí</title>
+  <meta name="description" content="Công cụ tạo bảng báo giá online, hóa đơn bán hàng và giấy đề nghị thanh toán chuyên nghiệp có mã VietQR tự điền sẵn số tiền. Xuất PDF A4 vector, ảnh PNG gửi Zalo 1 bấm, 100% bảo mật cục bộ.">
+  <meta name="keywords" content="tạo báo giá online miễn phí, tạo hóa đơn có mã QR chuyển khoản, mẫu đề nghị thanh toán pdf, tạo báo giá vietqr, free invoice generator with qr code">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://baogiaqr.pages.dev/">
+  <link rel="alternate" hreflang="vi" href="https://baogiaqr.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://baogiaqr.pages.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://baogiaqr.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://baogiaqr.pages.dev/">
+  <meta property="og:title" content="BaoGiaQR — Tạo Báo Giá & Hóa Đơn Có Mã VietQR Tự Động Trong 30 Giây">
+  <meta property="og:description" content="Tạo báo giá PDF, hóa đơn bán lẻ, đề nghị thanh toán kèm mã VietQR tự điền đúng số tiền & nội dung chuyển khoản. Xuất ảnh PNG gửi Zalo 1 bấm.">
+  <meta property="og:image" content="https://baogiaqr.pages.dev/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BaoGiaQR — Tạo Báo Giá & Hóa Đơn VietQR",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://baogiaqr.pages.dev/",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "VND", "name": "Free Forever" },
+      { "@type": "Offer", "price": "149000", "priceCurrency": "VND", "name": "PRO Lifetime" }
+    ],
+    "description": "Web app tạo bảng báo giá, hóa đơn bán hàng và giấy đề nghị thanh toán tích hợp mã VietQR động 45+ ngân hàng Việt Nam, xuất PDF A4 và ảnh PNG gửi Zalo tức thì."
+  }
+  </script>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar no-print">
+    <a href="/" class="brand">
+      <span class="brand-mark">QR</span>
+      <span>
+        BaoGiaQR <span class="pro-badge-pill" id="proBadgeTop" hidden>PRO</span>
+        <span class="brand-sub" id="brandSubText">Báo Giá &amp; Hóa Đơn VietQR</span>
+      </span>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="btnLangSwitch" title="Switch Vietnamese / English">🌐 EN</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnOpenHistory">📂 Lịch sử</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnShareLink">🔗 Link gửi khách</button>
+      <button type="button" class="btn btn-success btn-sm" id="btnExportPng">📸 Tải PNG (Zalo)</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnExportPdf">🖨️ Xuất PDF A4</button>
+      <button type="button" class="btn btn-pro btn-sm" id="btnOpenPro">👑 Nâng cấp PRO (149k)</button>
+    </div>
+  </header>
+
+  <!-- Compact Hero & Instant Sample Presets -->
+  <section class="hero-strip no-print">
+    <div class="hero-banner">
+      <div>
+        <h1 id="heroTitle">Tạo Báo Giá, Hóa Đơn &amp; Đề Nghị Thanh Toán Có Mã VietQR Trong 30 Giây</h1>
+        <p id="heroSub">100% miễn phí &amp; chạy cục bộ trên trình duyệt (bảo mật tuyệt đối) • Tự điền số tiền vào VietQR • Xuất PDF Vector &amp; ảnh PNG gửi Zalo 1 bấm.</p>
+      </div>
+      <div class="preset-chips">
+        <button type="button" class="chip" data-preset="web">💻 Mẫu Báo giá Web</button>
+        <button type="button" class="chip" data-preset="video">🎬 Mẫu Dựng Video</button>
+        <button type="button" class="chip" data-preset="shop">🛍️ Mẫu Hóa đơn Shop</button>
+        <button type="button" class="chip" data-preset="usd">🌎 Sample USD Invoice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Split-Screen Studio -->
+  <main class="studio-wrap">
+    <!-- Left Column: Editor -->
+    <div class="editor-panel no-print">
+      <!-- 1. Document Meta & Theme -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secInfoTitle">📄 Thông tin chứng từ &amp; Giao diện</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="btnSaveHistory">💾 Lưu lịch sử</button>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpDocType">Loại chứng từ</label>
+            <select id="inpDocType">
+              <option value="quote">Bảng Báo Giá (Quotation)</option>
+              <option value="invoice">Hóa Đơn Bán Hàng (Invoice)</option>
+              <option value="payment">Đề Nghị Thanh Toán (Payment Request)</option>
+              <option value="receipt">Phiếu Thu Tiền (Receipt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpDocNumber">Mã chứng từ / Nội dung CK</label>
+            <input type="text" id="inpDocNumber" placeholder="BG-2026-001">
+          </div>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="inpIssueDate">Ngày lập</label>
+            <input type="date" id="inpIssueDate">
+          </div>
+          <div class="field">
+            <label for="inpDueDate">Hạn thanh toán</label>
+            <input type="date" id="inpDueDate">
+          </div>
+          <div class="field">
+            <label for="inpCurrency">Tiền tệ</label>
+            <select id="inpCurrency">
+              <option value="VND">VNĐ (Việt Nam)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:600;color:#64748b;">Mẫu giao diện (👑 = PRO)</span>
+          <label style="font-size:12px;color:#64748b;display:flex;align-items:center;gap:6px;">
+            Màu nhấn <input type="color" id="inpAccentColor" value="#1d4ed8" style="width:28px;height:22px;border:none;background:none;cursor:pointer;">
+          </label>
+        </div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <!-- 2. Sender Info -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secSenderTitle">🏢 Thông tin bên bán / Freelancer</h2>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpSenderName">Tên công ty / Cá nhân</label>
+            <input type="text" id="inpSenderName" placeholder="Công ty TNHH ...">
+          </div>
+          <div class="field">
+            <label for="inpSenderTax">Mã số thuế (tùy chọn)</label>
+            <input type="text" id="inpSenderTax" placeholder="0316xxxxxx">
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpSenderPhone">Số điện thoại / Zalo</label>
+            <input type="text" id="inpSenderPhone" placeholder="0909 123 456">
+          </div>
+          <div class="field">
+            <label for="inpSenderEmail">Email</label>
+            <input type="email" id="inpSenderEmail" placeholder="sales@company.vn">
+          </div>
+        </div>
+        <div class="field">
+          <label for="inpSenderAddress">Địa chỉ</label>
+          <input type="text" id="inpSenderAddress" placeholder="Số nhà, đường, quận/huyện, thành phố">
+        </div>
+      </section>
+
+      <!-- 3. Client Info -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secClientTitle">👤 Thông tin khách hàng</h2>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpClientName">Tên người nhận</label>
+            <input type="text" id="inpClientName" placeholder="Anh/Chị ...">
+          </div>
+          <div class="field">
+            <label for="inpClientCompany">Đơn vị / Công ty khách</label>
+            <input type="text" id="inpClientCompany" placeholder="Công ty ...">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="inpClientPhone">SĐT / Email khách</label>
+            <input type="text" id="inpClientPhone" placeholder="09xx xxx xxx">
+          </div>
+          <div class="field">
+            <label for="inpClientAddress">Địa chỉ khách</label>
+            <input type="text" id="inpClientAddress" placeholder="Quận/Huyện, Thành phố">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Line Items -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secItemsTitle">🧾 Danh sách hạng mục / sản phẩm</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddItem">+ Thêm dòng mới</button>
+        </div>
+        <div class="items-list" id="itemsEditorList"></div>
+      </section>
+
+      <!-- 5. Totals / Discount / VAT / Deposit -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secCalcTitle">🧮 Chiết khấu, VAT &amp; Đặt cọc</h2>
+        </div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="inpDiscountPct">Chiết khấu (%)</label>
+            <input type="number" id="inpDiscountPct" min="0" max="100" step="any" value="0">
+          </div>
+          <div class="field">
+            <label for="inpVatPct">Thuế VAT (%)</label>
+            <input type="number" id="inpVatPct" min="0" max="30" step="any" value="0">
+          </div>
+          <div class="field">
+            <label for="inpDepositPaid">Đã đặt cọc</label>
+            <input type="number" id="inpDepositPaid" min="0" step="any" value="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Bank / Dynamic VietQR -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secBankTitle">🏦 Tài khoản nhận tiền (Tự sinh VietQR)</h2>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpBankCode">Ngân hàng (45+ NH Việt Nam)</label>
+            <select id="inpBankCode"></select>
+          </div>
+          <div class="field">
+            <label for="inpBankAccount">Số tài khoản</label>
+            <input type="text" id="inpBankAccount" placeholder="VD: 0399807338">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="inpBankOwner">Tên chủ tài khoản (không dấu)</label>
+          <input type="text" id="inpBankOwner" placeholder="VD: NGUYEN VAN A">
+        </div>
+        <div class="field">
+          <label for="inpPaypalIban">PayPal / Wise / IBAN (cho hóa đơn quốc tế USD/EUR)</label>
+          <textarea id="inpPaypalIban" rows="2" placeholder="PayPal: you@email.com | IBAN / SWIFT..."></textarea>
+        </div>
+      </section>
+
+      <!-- 7. PRO Brand Kit (Logo + Signature + Red Stamp) -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secBrandTitle">✍️ Logo, Chữ ký tay &amp; Con dấu đỏ <span class="pro-tag">PRO</span></h2>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="inpLogoFile">Tải Logo công ty (PNG/JPG/SVG)</label>
+            <div style="display:flex;gap:6px;">
+              <input type="file" id="inpLogoFile" accept="image/*" style="padding:5px;font-size:12px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearLogo">Xóa</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inpStampCompany">Tạo Con dấu tròn đỏ tự động</label>
+            <input type="text" id="inpStampCompany" placeholder="Nhập tên công ty để đóng dấu đỏ">
+          </div>
+        </div>
+        <div class="sig-wrap">
+          <canvas id="signatureCanvas"></canvas>
+          <div class="sig-actions">
+            <span>Ký tay trực tiếp bằng chuột hoặc cảm ứng</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnClearSig">Xóa chữ ký</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Notes -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="secNotesTitle">📝 Ghi chú &amp; Điều khoản thanh toán</h2>
+        </div>
+        <div class="field">
+          <textarea id="inpNotes" rows="3" placeholder="Hiệu lực báo giá, điều khoản thanh toán, bảo hành..."></textarea>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Live A4 Preview -->
+    <div class="preview-col">
+      <div class="preview-toolbar no-print">
+        <span style="font-size:13px;font-weight:700;color:#334155;" id="previewLabel">Xem trước khổ giấy A4 trực tiếp</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnShareLink2">🔗 Link gửi khách</button>
+          <button type="button" class="btn btn-success btn-sm" id="btnExportPng2">📸 Tải PNG (Zalo)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportPdf2">🖨️ Xuất PDF A4</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <article class="a4-sheet theme-classic" id="a4Sheet"></article>
+      </div>
+    </div>
+  </main>
+
+  <!-- High-Ticket B2B Custom Branded Offer -->
+  <section class="b2b-section no-print">
+    <div class="b2b-card">
+      <div>
+        <span class="pro-badge-pill" style="margin-left:0;margin-bottom:8px;display:inline-block;">DÀNH CHO CÔNG TY / AGENCY / PHÒNG KHÁM / SHOP</span>
+        <h2>Muốn có Web Báo Giá &amp; Hóa Đơn gắn Tên Miền Riêng cho doanh nghiệp?</h2>
+        <p>Biến công cụ này thành phần mềm nội bộ độc quyền mang thương hiệu công ty bạn — bàn giao trọn gói trong 48 giờ, chi phí duy trì máy chủ <strong>0đ/tháng</strong>.</p>
+        <ul class="b2b-bullets">
+          <li>✓ Chạy trên tên miền riêng (<code>baogia.tencongty.vn</code>)</li>
+          <li>✓ Gắn sẵn Logo, Con dấu, Bảng giá sản phẩm mặc định</li>
+          <li>✓ Đồng bộ đơn hàng &amp; doanh thu về Google Sheets tự động</li>
+          <li>✓ Tích hợp đối soát VietQR / SePay báo ting-ting qua Telegram</li>
+        </ul>
+      </div>
+      <div class="b2b-cta-box">
+        <div style="font-size:12px;color:#cbd5e1;font-weight:600;">TRỌN GÓI BÀN GIAO SOURCE CODE</div>
+        <div class="b2b-price">2.490.000đ</div>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:14px;">(Quốc tế: $199 • Thanh toán 1 lần, không phí duy trì)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="https://t.me/hungleDKH" target="_blank" rel="noopener" class="btn btn-pro" id="btnB2bContact">✈️ Tư vấn làm riêng qua Telegram</a>
+          <a href="https://zalo.me/0399807338" target="_blank" rel="noopener" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">💬 Nhắn Zalo trực tiếp: 0399.807.338</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO FAQ & Internal Links Footer -->
+  <footer class="seo-footer no-print">
+    <div class="seo-faq-grid">
+      <div class="faq-card">
+        <h3>BaoGiaQR có lưu dữ liệu khách hàng lên server không?</h3>
+        <p><strong>Không.</strong> 100% thông tin công ty, khách hàng và đơn giá chỉ xử lý và lưu cục bộ trong trình duyệt của bạn (LocalStorage), đảm bảo bảo mật tuyệt đối cho doanh nghiệp.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Mã VietQR trên báo giá có tự điền đúng số tiền không?</h3>
+        <p><strong>Có.</strong> Hệ thống dùng chuẩn NAPAS VietQR chính thức cho 45+ ngân hàng (MB, VCB, TCB, BIDV, ACB...). Khách quét mã bằng app ngân hàng sẽ tự điền đúng tổng tiền &amp; mã chứng từ.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Gói PRO 149.000đ thanh toán 1 lần hay hàng tháng?</h3>
+        <p>Thanh toán <strong>1 lần duy nhất (Trọn đời)</strong> — gỡ toàn bộ watermark, tải Logo thương hiệu, ký tay điện tử, đóng dấu tròn đỏ tự động, mở khóa 6 mẫu cao cấp và xuất Excel doanh thu.</p>
+      </div>
+    </div>
+
+    <div class="seo-links-row">
+      <a href="/">Trang chủ BaoGiaQR</a>
+      <a href="/tao-bao-gia/">Tạo Báo Giá Online Miễn Phí</a>
+      <a href="/tao-hoa-don-vietqr/">Tạo Hóa Đơn Bán Hàng Có VietQR</a>
+      <a href="/de-nghi-thanh-toan/">Mẫu Đề Nghị Thanh Toán PDF</a>
+      <a href="/en/">Free Invoice Generator with QR (English)</a>
+      <a href="https://github.com/lehunghup6-lang/baogiaqr" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© 2026 BaoGiaQR Studio • Hỗ trợ nhanh: Zalo <strong>0399.807.338</strong> • Telegram <strong>@hungleDKH</strong> • Email <strong>hungledkh@gmail.com</strong></div>
+  </footer>
+
+  <!-- PRO Upgrade & License Activation Modal -->
+  <div class="modal-backdrop" id="proModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal-head">
+        <h2 id="proModalTitle">👑 Mở Khóa BaoGiaQR PRO Trọn Đời</h2>
+        <button type="button" class="modal-close" id="btnClosePro" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pro-price-hero">
+          <div style="font-size:12px;font-weight:700;color:#9a3412;margin-bottom:4px;" id="proModalHint">Thanh toán 1 lần duy nhất, dùng trọn đời!</div>
+          <div>
+            <span class="price-old" id="proPriceOld">299.000đ</span>
+            <span class="price-now" id="proPriceNow">149.000đ Trọn Đời</span>
+          </div>
+        </div>
+
+        <ul class="pro-perks">
+          <li>✅ <strong>Xóa 100% watermark</strong> khỏi PDF, PNG &amp; Link</li>
+          <li>✅ <strong>Tải Logo thương hiệu</strong> lên đầu chứng từ</li>
+          <li>✅ <strong>Ký tay điện tử + Con dấu đỏ</strong> tự động</li>
+          <li>✅ <strong>Mở khóa 6 mẫu thiết kế</strong> doanh nghiệp</li>
+          <li>✅ <strong>Lưu không giới hạn</strong> lịch sử báo giá</li>
+          <li>✅ <strong>Xuất Excel (.CSV)</strong> tổng hợp doanh thu</li>
+        </ul>
+
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" id="tabPayVietQr">🏦 VietQR MB Bank (149k)</button>
+          <button type="button" class="pay-tab" id="tabPayPayPal">💳 PayPal ($9.99)</button>
+          <button type="button" class="pay-tab" id="tabPayBinance">🟡 Binance / USDT</button>
+        </div>
+
+        <div class="pay-box-inner" id="proPayPanel"></div>
+
+        <div class="license-activate-box">
+          <label for="inpLicenseKey" style="font-size:13px;font-weight:700;color:#0f172a;">🔑 Đã có Mã Bản Quyền (License Key)?</label>
+          <div class="license-row">
+            <input type="text" id="inpLicenseKey" placeholder="BGQR-PRO-XXXXXXXX-XXXXXXXX">
+            <button type="button" class="btn btn-primary" id="btnActivateLicense">Kích hoạt PRO</button>
+          </div>
+          <div class="status-msg" id="licenseStatusMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved History Modal -->
+  <div class="modal-backdrop" id="historyModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2>📂 Lịch Sử Báo Giá &amp; Hóa Đơn Đã Lưu</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-success btn-sm" id="btnExportCsv">📊 Xuất Excel (.CSV) 👑</button>
+          <button type="button" class="modal-close" id="btnCloseHistory" aria-label="Đóng">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="historyListBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

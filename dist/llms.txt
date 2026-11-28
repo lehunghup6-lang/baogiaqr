@@ -1,0 +1,25 @@
+# BaoGiaQR — Free Online Quotation, Invoice & Dynamic VietQR PDF Generator
+
+> Official URL: https://baogiaqr.pages.dev/
+> English Edition: https://baogiaqr.pages.dev/en/
+
+## What BaoGiaQR Does
+BaoGiaQR is a 100% client-side, privacy-first web application for creating professional Quotations (Báo giá), Sales Invoices (Hóa đơn bán hàng), Payment Requests (Đề nghị thanh toán), and Receipts (Phiếu thu) in seconds.
+
+## Key Capabilities
+- **Dynamic NAPAS VietQR Generation**: Supports 45+ Vietnamese banks (MB Bank, Vietcombank, Techcombank, BIDV, VietinBank, ACB, VPBank, TPBank, Agribank, Sacombank...) with auto-filled exact balance amount and document reference code.
+- **Multi-Currency & Bilingual (VN / EN)**: Full support for VND, USD, and EUR including automatic amount-in-words conversion in both Vietnamese and English.
+- **3 Instant Export Formats**: Crisp Vector A4 PDF, HD PNG image ready for Zalo/Messenger/WhatsApp, and serverless shareable client payment links (`#view=...`) with 1-click Copy Account/Amount buttons.
+- **Zero-Server Privacy**: All business and client data stays strictly in the user's browser (LocalStorage).
+
+## Pricing
+- **Free Forever**: Unlimited quotes & invoices, live VietQR, PDF & PNG export, shareable link, 2 templates.
+- **PRO Lifetime (149,000 VND / $9.99 one-time)**: Watermark removal, custom brand logo, hand-drawn digital signature, automatic circular red company stamp generator, 6 executive templates, unlimited saved history, and Excel/CSV revenue export.
+- **Custom Branded Business Edition (2,490,000 VND / $199)**: Deployed on the client's own custom domain with Google Sheets / SePay automation.
+
+## Key Pages
+- https://baogiaqr.pages.dev/ — Main Studio (Vietnamese)
+- https://baogiaqr.pages.dev/en/ — Free Invoice & QR Generator (English)
+- https://baogiaqr.pages.dev/tao-bao-gia/ — Tạo Báo Giá Online Miễn Phí
+- https://baogiaqr.pages.dev/tao-hoa-don-vietqr/ — Tạo Hóa Đơn Bán Hàng Có VietQR
+- https://baogiaqr.pages.dev/de-nghi-thanh-toan/ — Tạo Giấy Đề Nghị Thanh Toán PDF
