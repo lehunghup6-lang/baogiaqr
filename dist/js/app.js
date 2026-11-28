@@ -64,7 +64,7 @@ const PRESETS = {
     vatPct: 8,
     depositPaid: 5000000,
     bankCode: 'MB',
-    bankAccount: '0399807338',
+    bankAccount: '0909123456',
     bankOwner: 'NGUYEN MINH ANH',
     notes: '• Báo giá có hiệu lực trong vòng 15 ngày kể từ ngày lập.\n• Thanh toán đợt 1: 50% khi xác nhận triển khai; đợt 2: 50% khi nghiệm thu bàn giao.\n• Hỗ trợ bảo hành kỹ thuật miễn phí 12 tháng.',
   },
